@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecionamento Trio</title>
+    <style>
+        body { display: none; margin: 0; padding: 0; }
+    </style>
+</head>
+<body>
+    <script>
+        // CONFIGURAÇÃO DAS 3 VENDEDORAS
+        // Ordem: 0 = Julisa, 1 = Yana, 2 = Adriana
+        const vendedoras = [
+            "5511985242709", 
+            "5511964594028", 
+            "5511964285218"  
+        ];
+
+        // CHAVE ÚNICA DE MEMÓRIA
+        const chaveMemoria = 'ultima_vendedora_trio_mita';
+
+        // 1. Recupera o último índice usado (0, 1 ou 2)
+        let ultimoIndice = localStorage.getItem(chaveMemoria);
+
+        // 2. Calcula o PRÓXIMO índice
+        let proximoIndice;
+        
+        if (ultimoIndice === null) {
+            proximoIndice = 0; // Começa pela primeira (Julisa) se for o primeiro acesso
+        } else {
+            // Matemática de ciclo: (Atual + 1) % 3
+            // Se foi 0 -> vira 1
+            // Se foi 1 -> vira 2
+            // Se foi 2 -> vira 0 (reinicia o ciclo)
+            proximoIndice = (parseInt(ultimoIndice) + 1) % vendedoras.length;
+        }
+
+        // 3. Salva o novo índice na memória do navegador
+        localStorage.setItem(chaveMemoria, proximoIndice);
+
+        // 4. Monta o link direto (sem mensagem pré-definida)
+        const numeroEscolhido = vendedoras[proximoIndice];
+        const urlFinal = `https://api.whatsapp.com/send?phone=${numeroEscolhido}&type=phone_number&app_absent=0`;
+
+        // 5. Redirecionamento Instantâneo
+        window.location.replace(urlFinal);
+    </script>
+</body>
+</html>
+
